@@ -4,7 +4,7 @@
 
 Current aggregators use Postgres (`store/postgres`). Future aggregators should import `store/clickhouse` only. This extract does not port existing aggregators off Postgres.
 
-Postgres ships a single `0001_initial` baseline. `RunMigrations` applies it and records the version in `opr_migrations` (`x-migrations-table` on the DSN; callers do not set that parameter). ClickHouse ships a single `0001_initial` baseline and keeps its own `schema_migrations` table.
+Postgres ships the `0001_initial` baseline and `0002_drop_unused_tables`, which drops the unused `asn_connectivity`, `host_ip`, and `host_name` tables. `RunMigrations` applies the pending ones in order and records the version in `opr_migrations` (`x-migrations-table` on the DSN; callers do not set that parameter). ClickHouse ships a single `0001_initial` baseline and keeps its own `schema_migrations` table.
 
 `0001_initial` is schema only. A fresh database gets `country_code_remap` rows only after `opr geonames`. The insert waits until the target ISO exists in `country_info`. The map is UK→GB, EL→GR, CV→PT, FX→FR, TP→TL, ZR→CD, DD→DE, BU→MM.
 

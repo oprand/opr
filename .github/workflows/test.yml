@@ -28,7 +28,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.24.6"
+          go-version: "1.27.5"
 
       - name: gofmt
         run: |
@@ -41,3 +41,6 @@ jobs:
 
       - name: go test
         run: go test ./...
+
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...

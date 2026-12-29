@@ -16,7 +16,7 @@
 # GoReleaser publishes the same Alpine runtime via --target=goreleaser,
 # copying a pre-built multi-arch binary (no secrets, entrypoint /app/opr).
 
-FROM golang:1.24.6-alpine AS build
+FROM golang:1.27.5-alpine AS build
 
 RUN apk add --no-cache ca-certificates git
 

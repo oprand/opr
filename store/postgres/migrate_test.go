@@ -87,12 +87,17 @@ func TestWithMigrationsTableAcceptsPostgresScheme(t *testing.T) {
 
 func TestLatestVersionMatchesEmbeddedMigrations(t *testing.T) {
 	t.Parallel()
-	if got := LatestVersion(); got != 1 {
-		t.Fatalf("LatestVersion=%d, want 1", got)
+	if got := LatestVersion(); got != 2 {
+		t.Fatalf("LatestVersion=%d, want 2", got)
 	}
-	for _, name := range []string{"0001_initial.up.sql", "0001_initial.down.sql"} {
+	for name, want := range map[string]uint{
+		"0001_initial.up.sql":              1,
+		"0001_initial.down.sql":            1,
+		"0002_drop_unused_tables.up.sql":   2,
+		"0002_drop_unused_tables.down.sql": 2,
+	} {
 		ver, ok := migrationFileVersion(name)
-		if !ok || ver != 1 {
+		if !ok || ver != want {
 			t.Fatalf("%s → %d ok=%t", name, ver, ok)
 		}
 	}
